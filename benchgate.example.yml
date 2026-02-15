@@ -1,0 +1,19 @@
+# BenchGate configuration
+# See https://github.com/benchgate/benchgate for docs
+
+# Statistical significance threshold (p-value)
+threshold: 0.05
+
+# Minimum effect size (Cohen's d) to flag as regression
+# 0.2 = small, 0.5 = medium, 0.8 = large
+min_effect_size: 0.5
+
+# Absolute performance budgets (hard ceilings)
+# If current mean exceeds 'max', merge is blocked regardless of baseline
+budgets:
+  BenchmarkAPIHandler:
+    max: 12000    # 12ms in ns/op — your SLA ceiling
+  BenchmarkDBQuery:
+    max: 5000     # 5ms — database query budget
+  BenchmarkAuthFlow:
+    max: 50000    # 50ms — auth latency budget

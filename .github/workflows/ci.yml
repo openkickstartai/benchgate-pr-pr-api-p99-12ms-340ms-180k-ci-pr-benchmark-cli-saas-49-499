@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest test_benchgate.py -v --tb=short
+      - name: Smoke test CLI
+        run: |
+          echo '[{"name":"BenchSmoke","values":[100,102,101]}]' > base.json
+          echo '[{"name":"BenchSmoke","values":[101,103,100]}]' > curr.json
+          python benchgate.py base.json curr.json --json-out || true
